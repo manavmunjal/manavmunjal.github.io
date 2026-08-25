@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manav Munjal — Retrieval & LLM Systems Engineer</title>
+<meta name="description" content="Manav Munjal builds retrieval and LLM systems. Currently at IBM Watsonx.Data Intelligence. MS Computer Science, Columbia University.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://manavmunjal.github.io/">
+<meta property="og:title" content="Manav Munjal — Retrieval & LLM Systems Engineer">
+<meta property="og:description" content="Search platform used by ~500 engineers at IBM. Two years shipping capital-markets software before an MS at Columbia. EMNLP 2026 co-author.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://manavmunjal.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --stock:#E4E7E4;        /* archival card stock */
+  --stock-2:#F2F4F1;      /* raised card */
+  --ink:#141A19;          /* deep ink */
+  --ink-soft:#4A5654;     /* secondary text */
+  --rule:#C3CAC5;         /* hairline */
+  --patina:#0F6E5C;       /* interactive / oxide green */
+  --patina-lift:#12876F;
+  --stamp:#A32B22;        /* rank markers only */
+  --shadow:rgba(20,26,25,.10);
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --maxw:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+body{
+  margin:0;background:var(--stock);color:var(--ink);font-family:var(--body);
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 1px 1px,rgba(20,26,25,.055) 1px,transparent 0);
+  background-size:22px 22px;
+}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+a{color:var(--patina);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--patina-lift)}
+:focus-visible{outline:2px solid var(--patina);outline-offset:3px}
+
+/* ---------- top bar ---------- */
+.bar{position:sticky;top:0;z-index:60;background:rgba(228,231,228,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.bar-in{max-width:var(--maxw);margin:0 auto;padding:11px 24px;display:flex;align-items:center;gap:20px}
+.mark{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.mark span{color:var(--stamp)}
+.bar nav{margin-left:auto;display:flex;gap:22px}
+.bar nav a{font-family:var(--mono);font-size:12px;letter-spacing:.07em;color:var(--ink-soft);text-decoration:none;text-transform:uppercase}
+.bar nav a:hover{color:var(--ink)}
+@media(max-width:760px){.bar nav{display:none}}
+
+/* ---------- hero ---------- */
+.hero{padding:76px 0 40px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.eyebrow::after{content:"";height:1px;flex:1;background:var(--rule)}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.9rem,7.4vw,5.5rem);line-height:.94;letter-spacing:-.028em;margin:0 0 20px}
+.lede{font-size:clamp(1.02rem,1.9vw,1.22rem);max-width:60ch;color:var(--ink-soft);margin:0 0 34px}
+.lede strong{color:var(--ink);font-weight:600}
+
+/* ---------- search (signature) ---------- */
+.finder{border:1px solid var(--ink);background:var(--stock-2);box-shadow:5px 5px 0 var(--shadow)}
+.finder-head{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--patina);flex:none}
+.finder-head .right{margin-left:auto;font-variant-numeric:tabular-nums}
+.qrow{display:flex;align-items:center;gap:12px;padding:16px 18px}
+.qrow .caret{font-family:var(--mono);color:var(--stamp);font-weight:600}
+#q{flex:1;border:0;background:transparent;font-family:var(--body);font-size:clamp(1.05rem,2.4vw,1.4rem);color:var(--ink);padding:2px 0}
+#q:focus{outline:none}
+#q::placeholder{color:#8A9793}
+.kbd{font-family:var(--mono);font-size:10.5px;border:1px solid var(--rule);border-bottom-width:2px;border-radius:4px;padding:2px 6px;color:var(--ink-soft);background:var(--stock)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 16px}
+.chip{font-family:var(--mono);font-size:11.5px;border:1px solid var(--rule);background:var(--stock);color:var(--ink-soft);padding:5px 10px;cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--patina);color:var(--patina);background:#fff}
+
+/* results */
+#results{margin-top:14px;display:grid;gap:10px}
+.card{display:grid;grid-template-columns:56px 1fr;border:1px solid var(--rule);background:var(--stock-2);animation:in .34s cubic-bezier(.2,.7,.3,1) both}
+@keyframes in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.rank{border-right:1px solid var(--rule);padding:14px 0;display:flex;flex-direction:column;align-items:center;gap:5px;background:linear-gradient(180deg,rgba(163,43,34,.055),transparent)}
+.rank b{font-family:var(--mono);font-size:17px;color:var(--stamp);font-weight:600;line-height:1}
+.rank small{font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--ink-soft)}
+.card-body{padding:13px 16px 15px}
+.meta{display:flex;flex-wrap:wrap;gap:9px;align-items:center;font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
+.tag{border:1px solid var(--rule);padding:2px 7px}
+.tag.src{border-color:var(--patina);color:var(--patina)}
+.score{margin-left:auto;font-variant-numeric:tabular-nums}
+.card h4{font-family:var(--display);font-size:1.02rem;font-weight:600;margin:0 0 4px;letter-spacing:-.01em}
+.card p{margin:0;font-size:14.4px;color:var(--ink-soft)}
+mark{background:rgba(15,110,92,.16);color:var(--ink);padding:0 2px;border-radius:2px}
+.empty{border:1px dashed var(--rule);padding:20px;font-family:var(--mono);font-size:12.5px;color:var(--ink-soft);text-align:center}
+
+/* ---------- sections ---------- */
+section{padding:74px 0;border-top:1px solid var(--rule)}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:34px}
+.sec-num{font-family:var(--mono);font-size:11px;color:var(--stamp);letter-spacing:.1em}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(1.6rem,3.4vw,2.3rem);letter-spacing:-.02em;margin:0}
+.sec-note{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--ink-soft);letter-spacing:.06em}
+@media(max-width:640px){.sec-note{display:none}}
+
+/* now */
+.now{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:820px){.now{grid-template-columns:1fr}}
+.panel{border:1px solid var(--ink);background:var(--stock-2);padding:22px;box-shadow:4px 4px 0 var(--shadow)}
+.panel h3{font-family:var(--display);font-size:1.16rem;margin:0 0 4px;letter-spacing:-.012em}
+.panel .where{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--patina);margin-bottom:12px}
+.stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--rule)}
+.stat b{display:block;font-family:var(--display);font-size:1.5rem;line-height:1;letter-spacing:-.02em}
+.stat small{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+
+/* timeline */
+.tl{border-left:1px solid var(--rule);margin-left:8px}
+.job{position:relative;padding:0 0 34px 28px}
+.job::before{content:"";position:absolute;left:-4.5px;top:7px;width:8px;height:8px;background:var(--stock);border:1px solid var(--ink)}
+.job.on::before{background:var(--stamp);border-color:var(--stamp)}
+.job .yr{font-family:var(--mono);font-size:11px;letter-spacing:.09em;color:var(--ink-soft)}
+.job h3{font-family:var(--display);font-size:1.12rem;margin:3px 0 2px;letter-spacing:-.012em}
+.job .co{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--patina);text-transform:uppercase;margin-bottom:8px}
+.job ul{margin:0;padding-left:17px;font-size:14.6px;color:var(--ink-soft)}
+.job li{margin-bottom:4px}
+.job li b{color:var(--ink);font-weight:600}
+
+/* projects */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.proj{border:1px solid var(--rule);background:var(--stock-2);padding:20px;display:flex;flex-direction:column;transition:.18s}
+.proj:hover{border-color:var(--ink);transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--shadow)}
+.proj h3{font-family:var(--display);font-size:1.06rem;margin:0 0 7px;letter-spacing:-.012em}
+.proj p{margin:0 0 14px;font-size:14.4px;color:var(--ink-soft);flex:1}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:13px}
+.stack span{font-family:var(--mono);font-size:10.5px;border:1px solid var(--rule);padding:2px 7px;color:var(--ink-soft)}
+.proj a{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--patina);align-self:flex-start;padding-bottom:2px}
+
+/* paper / writing */
+.paper{border:1px solid var(--ink);background:var(--stock-2);padding:26px;box-shadow:4px 4px 0 var(--shadow)}
+.paper .venue{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--stamp);margin-bottom:9px}
+.paper h3{font-family:var(--display);font-size:1.3rem;margin:0 0 9px;letter-spacing:-.016em}
+.paper p{margin:0 0 16px;color:var(--ink-soft);font-size:15px}
+.paper .row{display:flex;gap:20px;flex-wrap:wrap;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+
+/* about */
+.about{display:grid;grid-template-columns:1.35fr 1fr;gap:40px}
+@media(max-width:820px){.about{grid-template-columns:1fr;gap:28px}}
+.about p{font-size:16px;margin:0 0 15px;max-width:62ch}
+.facts{border-top:1px solid var(--ink);padding-top:15px}
+.fact{display:flex;gap:14px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:14.4px}
+.fact dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);width:88px;flex:none;padding-top:3px}
+.fact dd{margin:0}
+
+/* contact */
+.cta{text-align:center;padding:86px 0 96px;border-top:1px solid var(--rule)}
+.cta h2{font-size:clamp(1.9rem,5vw,3.1rem);margin-bottom:14px}
+.cta p{color:var(--ink-soft);margin:0 0 30px}
+.links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:1px solid var(--ink);padding:12px 20px;color:var(--ink);background:var(--stock-2);transition:.16s}
+.btn:hover{background:var(--ink);color:var(--stock);border-color:var(--ink)}
+.btn.key{background:var(--patina);border-color:var(--patina);color:#fff}
+.btn.key:hover{background:var(--patina-lift);border-color:var(--patina-lift);color:#fff}
+footer{border-top:1px solid var(--rule);padding:20px 0;font-family:var(--mono);font-size:11px;color:var(--ink-soft);display:flex;flex-wrap:wrap;gap:10px}
+footer .r{margin-left:auto}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="mark">MM <span>/</span> retrieval &amp; llm systems</div>
+    <nav>
+      <a href="#now">Now</a><a href="#work">Work</a><a href="#projects">Projects</a>
+      <a href="#writing">Writing</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero wrap">
+  <div class="eyebrow">Manav Munjal &nbsp;·&nbsp; San Jose / New York</div>
+  <h1>I build systems<br>that find things.</h1>
+  <p class="lede">Spent this summer building retrieval and LLM infrastructure at <strong>IBM Watsonx.Data Intelligence</strong> — a search platform ~500 engineers rely on, and a triage service that reads live production alerts. Two years shipping capital-markets software before an <strong>MS at Columbia</strong>. EMNLP 2026 co-author.</p>
+
+  <div class="finder">
+    <div class="finder-head">
+      <span class="dot" aria-hidden="true"></span>
+      <span>career index</span>
+      <span class="right"><span id="nchunks">0</span> chunks · <span id="ms">0.00</span> ms</span>
+    </div>
+    <div class="qrow">
+      <span class="caret" aria-hidden="true">&rsaquo;</span>
+      <input id="q" type="search" placeholder="Ask anything — try “ranking” or “what did he do at Wells Fargo”" aria-label="Search Manav's career">
+      <span class="kbd">/</span>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div id="results" role="region" aria-live="polite"></div>
+</header>
+
+<main>
+<section id="now" class="wrap">
+  <div class="sec-head"><span class="sec-num">01</span><h2>Most recent work</h2><span class="sec-note">IBM · Summer 2026</span></div>
+  <div class="now">
+    <article class="panel">
+      <h3>DevOps Knowledge Hub</h3>
+      <div class="where">Retrieval platform · ~500 engineers</div>
+      <p>Engineers were losing time mid-incident digging through runbooks in GitHub, wikis in Box, and old Slack threads. I built one index over all three, and a three-stage retrieval pipeline — dense vector search, BM25 fused by reciprocal rank fusion, then cross-encoder reranking — because pure semantic search kept burying exact strings like service IDs and error codes.</p>
+      <div class="stats">
+        <div class="stat"><b>822</b><small>documents</small></div>
+        <div class="stat"><b>10 ms</b><small>avg retrieval</small></div>
+        <div class="stat"><b>70.3%</b><small>answer similarity</small></div>
+      </div>
+    </article>
+    <article class="panel">
+      <h3>First-responder alert triage</h3>
+      <div class="where">Incident automation · production</div>
+      <p>On-call engineers were reading every Instana alert by hand. This service decides which ones actually need a human: it checks pod health, queries Cloud Logs across six regions, and looks up whether that same alert resolved itself before. Deterministic on purpose — no model in the decision path.</p>
+      <div class="stats">
+        <div class="stat"><b>~13 s</b><small>112 alerts (was 90s)</small></div>
+        <div class="stat"><b>29K</b><small>incidents indexed</small></div>
+        <div class="stat"><b>6</b><small>regions queried</small></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="work" class="wrap">
+  <div class="sec-head"><span class="sec-num">02</span><h2>Work</h2><span class="sec-note">2022 — present</span></div>
+  <div class="tl" id="tl"></div>
+</section>
+
+<section id="projects" class="wrap">
+  <div class="sec-head"><span class="sec-num">03</span><h2>Projects</h2><span class="sec-note">things built outside work</span></div>
+  <div class="grid" id="projects-grid"></div>
+</section>
+
+<section id="writing" class="wrap">
+  <div class="sec-head"><span class="sec-num">04</span><h2>Research</h2><span class="sec-note">peer-reviewed</span></div>
+  <div class="paper">
+    <div class="venue">EMNLP 2026 · Industry Track · Budapest</div>
+    <h3>MortarBench: Evaluating Mortgage Loan Origination Agents</h3>
+    <p>A benchmark for LLM agents operating in regulated financial workflows, where a wrong answer is a compliance problem rather than a bad suggestion. Accepted from 931 submissions (28.25% acceptance).</p>
+    <div class="row">
+      <a href="https://openreview.net/forum?id=EMdAVOU3Rr" target="_blank" rel="noopener">Read the paper →</a>
+      <span style="color:var(--ink-soft)">Also reviewing for FinNLP 2026 @ EMNLP</span>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="wrap">
+  <div class="sec-head"><span class="sec-num">05</span><h2>About</h2></div>
+  <div class="about">
+    <div>
+      <p>I'm competitive. That's the shortest honest answer to why I work the way I do. Give me something to finish and it gets finished — I'll find a way around whatever is in the way, and I'd rather rebuild the approach than hand back something half-done.</p>
+      <p>That started in a pool. I swam through school and came out of inter-school competition with a stack of gold, silver, and bronze medals, which taught me something no classroom did: you cannot argue with a clock. It doesn't care how hard you tried. You either went faster than last time or you didn't, and the only response that matters is going back and training again. I still look for that kind of feedback in engineering — a number that tells me the truth whether or not I like it.</p>
+      <p>The same pull showed up everywhere else. I took silver at Technothlon, the reasoning olympiad run by IIT Guwahati, where the problems are deliberately built so no amount of memorization helps. More recently I entered the IBM watsonx Challenge and built a context-management agent: instead of letting an agent burn its context window rediscovering a codebase every session, it builds a structural index once — where things live, how the pieces relate, what actually matters — so that even on a fresh clone it starts out already knowing the shape of the repository and spends its budget on the files that matter. It's the same instinct as the search work: the win comes from what you decide not to read.</p>
+      <p>Most people arrive at a Master's straight from undergrad. I spent two years at Wells Fargo first, on the capital-markets risk platform — migrating a persistence layer off flat files, breaking a monolith into services traders actually used, streaming live trade data into grids where a slow tick was somebody's real problem. That's shaped how I work on AI systems now. I care less about what a demo can do than about what happens on the query nobody anticipated, which is why the honest move at IBM was building an evaluation harness that took me out of the loop entirely — and getting back a number lower than my hand-picked demo suggested.</p>
+    </div>
+    <div class="facts">
+      <dl style="margin:0">
+        <div class="fact"><dt>Recently</dt><dd>SDE Intern, IBM Watsonx.Data Intelligence (Summer 2026)</dd></div>
+        <div class="fact"><dt>Study</dt><dd>MS Computer Science, Columbia — 3.96 GPA, Dec 2026</dd></div>
+        <div class="fact"><dt>Before</dt><dd>BTech CS, Manipal Institute of Technology — 9.1/10</dd></div>
+        <div class="fact"><dt>Works in</dt><dd>Python, Java, TypeScript, SQL</dd></div>
+        <div class="fact"><dt>Competes</dt><dd>Inter-school swimming medallist · Technothlon (IIT Guwahati) silver · IBM watsonx Challenge</dd></div>
+        <div class="fact"><dt>Off-screen</dt><dd>Swimming, soccer, cricket, pickleball</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="cta wrap" id="contact">
+  <h2>Let's talk.</h2>
+  <p>Graduating December 2026 and looking for software engineering roles. Happy to talk before then.</p>
+  <div class="links">
+    <a class="btn key" href="mailto:mm6840@columbia.edu">mm6840@columbia.edu</a>
+    <a class="btn" href="https://www.linkedin.com/in/manav-munjal/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/manavmunjal/" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="./resume.pdf" target="_blank" rel="noopener">Résumé</a>
+  </div>
+</div>
+
+<footer class="wrap"><span>© 2026 Manav Munjal</span><span class="r">Search above runs entirely in your browser. No tracking.</span></footer>
+
+<script>
+const DATA=[
+ {t:"Three-stage hybrid retrieval",src:"IBM",kind:"System",
+  b:"Dense vector search, BM25 fused with reciprocal rank fusion, then cross-encoder reranking over 822 documents (~62K chunks) at 10 ms average latency. Built because pure semantic search ranked exact-match queries — service IDs, error codes, channel names — outside the top five results.",
+  k:"retrieval ranking rank bm25 vector search semantic embedding chunk chromadb rerank reranking fusion rrf latency index information"},
+ {t:"Cross-model evaluation harness",src:"IBM",kind:"Method",
+  b:"Measured answer quality at 70.27% average semantic similarity across 604 questions in four difficulty tiers. One model authored the question set from the corpus; a second answered using retrieved context only, never seeing expected answers. The result came in below the hand-picked demo — and pointed straight at the ranking bug.",
+  k:"evaluation eval benchmark measure quality testing rigor semantic similarity questions mistral judge harness metrics honest"},
+ {t:"MCP server for internal documentation",src:"IBM",kind:"Tooling",
+  b:"A Model Context Protocol server exposing four tools, resources, and prompt templates so LLM agents could query GitHub Enterprise docs directly. Unified GitHub, Slack, and BoxNote into a self-updating vector store on IBM Cloud Object Storage.",
+  k:"mcp model context protocol agent tool tooling github slack box ingestion pipeline claude anthropic developer"},
+ {t:"Alert triage as first responder",src:"IBM",kind:"System",
+  b:"Classifies live Instana alerts as auto-resolvable or human-worthy using a deterministic four-step decision tree: pod health, Cloud Logs across six regions, and lookups over ~29K historical incidents. Parallelized to 10 workers — 112 alerts in ~13 seconds, down from ~90.",
+  k:"incident alert triage oncall on-call monitoring instana kubernetes pod reliability parallel thread concurrency deterministic devops sre"},
+ {t:"Persistence layer migration",src:"Wells Fargo",kind:"Backend",
+  b:"Moved the capital-markets risk platform off local file storage onto MongoDB and SQL Server. Data-access speed up 50%, file I/O down 70%.",
+  k:"database mongodb sql server persistence storage migration backend architecture data wells fargo capital markets risk"},
+ {t:"Breaking up the monolith",src:"Wells Fargo",kind:"Architecture",
+  b:"Decoupled a tightly-coupled trading framework into four modular services — grids, side panels, persistence, charts — each owned by the teams that used it. Code complexity down 40%, feature deployment 60% faster.",
+  k:"monolith microservice modular architecture refactor java spring boot trading framework decouple services design"},
+ {t:"Real-time trade streaming",src:"Wells Fargo",kind:"Backend",
+  b:"A SignalR service pushing live ticking trade data into custom grids for trading desks, improving delivery speed 70% on a platform where a stale tick is a real problem for the person watching it.",
+  k:"realtime real-time streaming signalr websocket live data trading desk latency low-latency finance"},
+ {t:"Test infrastructure",src:"Wells Fargo",kind:"Quality",
+  b:"Generated field-level validators from SQL and built a Parquet-to-CSV harness, cutting manual QA 80%. Separately, a Java JSON comparator that powered a Spring Boot regression platform, cutting testing time 75%. That internship converted to a full-time offer.",
+  k:"testing test qa quality automation validation regression playwright jest harness etl parquet json comparator internship"},
+ {t:"Stock-price anomaly detection",src:"Project",kind:"Project",
+  b:"Airflow DAGs pull daily Polygon market data, ARIMA-GARCH models forecast volatility, and CrewAI agents interpret deviations into written analysis. Every number comes from the statistical model, never the LLM — so the output is reproducible run to run.",
+  k:"anomaly detection stock finance quant timeseries time series arima garch volatility forecast airflow crewai agent multi-agent python reproducible"},
+ {t:"Hangry",src:"Project",kind:"Project",
+  b:"Backend for an iOS restaurant-discovery app built through Columbia's student venture program — location-based queries against the Yelp Fusion API feeding a swipe-ranked feed.",
+  k:"ios mobile app backend api yelp react native startup build lab columbia product"},
+ {t:"MortarBench",src:"Research",kind:"Paper",
+  b:"Co-authored benchmark for evaluating LLM agents in mortgage loan origination — regulated workflows where a wrong answer is a compliance failure. Accepted to EMNLP 2026 Industry Track, 28.25% acceptance rate.",
+  k:"research paper publication emnlp benchmark nlp llm agent evaluation mortgage finance regulated compliance academic reviewer finnlp"},
+ {t:"Columbia University",src:"Education",kind:"Education",
+  b:"MS in Computer Science, 3.96 GPA, graduating December 2026. Coursework in artificial intelligence, applied machine learning, advanced software engineering, and data analytics.",
+  k:"education school columbia masters ms degree gpa study coursework new york graduate machine learning ai"},
+ {t:"Manipal Institute of Technology",src:"Education",kind:"Education",
+  b:"BTech in Computer Science, 9.1/10. Data structures, algorithms, distributed systems, operating systems, databases.",
+  k:"education undergraduate btech manipal india algorithms data structures distributed systems operating systems"},
+ {t:"Context-management agent",src:"Competition",kind:"Project",
+  b:"Built for the IBM watsonx Challenge. Instead of letting an agent rediscover a codebase every session, it builds a structural index once — where things live, how pieces relate, what matters — so even a fresh clone starts knowing the shape of the repository and spends its context budget on the right files.",
+  k:"context management agent watsonx challenge hackathon competition tokens index architecture codebase repository clone budget window efficiency llm claude"},
+ {t:"Competitive swimming",src:"Personal",kind:"Award",
+  b:"Gold, silver, and bronze medals across inter-school swimming competition. A clock does not care how hard you tried — you were faster than last time or you were not. That is still the kind of feedback I look for in engineering.",
+  k:"swimming swim medals gold silver bronze sport competition school athlete competitive discipline training"},
+ {t:"Technothlon — silver",src:"Personal",kind:"Award",
+  b:"Silver certificate at Technothlon, the reasoning olympiad organised by IIT Guwahati, where problems are built so memorisation cannot help you.",
+  k:"technothlon iit guwahati olympiad reasoning logic puzzle competition silver award problem solving"},
+ {t:"Away from the keyboard",src:"Personal",kind:"Personal",
+  b:"Swimming, soccer, cricket, and pickleball. Competitive programming when a problem won't leave me alone.",
+  k:"hobbies interests personal sports swimming soccer football cricket pickleball fun outside life"}
+];
+
+const STOP=new Set("a an the is are was were do does did what who where when why how his her he she they i my me of for to in on at and or with about tell show me it that this".split(" "));
+const idx=DATA.map(d=>{const blob=(d.t+" "+d.b+" "+d.k+" "+d.src+" "+d.kind).toLowerCase();
+  const tf={};blob.split(/[^a-z0-9]+/).forEach(w=>{if(w&&!STOP.has(w))tf[w]=(tf[w]||0)+1});
+  return {d,tf,len:blob.length,title:(d.t+" "+d.src+" "+d.kind).toLowerCase()}});
+document.getElementById('nchunks').textContent=DATA.length;
+
+function score(q){
+  const terms=q.toLowerCase().split(/[^a-z0-9]+/).filter(w=>w&&!STOP.has(w));
+  if(!terms.length)return[];
+  return idx.map(e=>{
+    let s=0;
+    terms.forEach(t=>{
+      let hit=0;
+      for(const w in e.tf){ if(w===t)hit+=e.tf[w]*3; else if(w.startsWith(t)&&t.length>2)hit+=e.tf[w]*1.4; else if(t.startsWith(w)&&w.length>3)hit+=e.tf[w]; }
+      if(e.title.includes(t))hit*=1.9;
+      s+=hit>0?1+Math.log(1+hit):0;
+    });
+    return{e,s:s*(1+40/e.len)};
+  }).filter(r=>r.s>0).sort((a,b)=>b.s-a.s).slice(0,5);
+}
+function hl(text,q){
+  const terms=q.toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>2&&!STOP.has(w));
+  if(!terms.length)return text;
+  return text.replace(new RegExp("\\\\b("+terms.map(t=>t.replace(/[.*+?^${}()|[\]\\\\]/g,"\\\\$&")).join("|")+")\\\\w*","gi"),m=>"<mark>"+m+"</mark>");
+}
+const R=document.getElementById('results'),Q=document.getElementById('q'),MS=document.getElementById('ms');
+function render(){
+  const q=Q.value.trim();
+  if(!q){R.innerHTML="";MS.textContent="0.00";return}
+  const t0=performance.now();const hits=score(q);const dt=performance.now()-t0;
+  MS.textContent=dt.toFixed(2);
+  if(!hits.length){R.innerHTML='<div class="empty">Nothing indexed matches that. Try “retrieval”, “trading”, “evaluation”, or “what does he do for fun”.</div>';return}
+  R.innerHTML=hits.map((h,i)=>{const d=h.e.d;const max=hits[0].s;
+    return `<article class="card"><div class="rank"><b>${String(i+1).padStart(2,"0")}</b><small>RANK</small></div>
+    <div class="card-body"><div class="meta"><span class="tag src">${d.src}</span><span class="tag">${d.kind}</span>
+    <span class="score">score ${(h.s/max).toFixed(3)}</span></div>
+    <h4>${hl(d.t,q)}</h4><p>${hl(d.b,q)}</p></div></article>`}).join("");
+}
+let tm;Q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(render,90)});
+const SUGG=["ranking and retrieval","what did he do at Wells Fargo","how does he test things","real-time systems","what does he do for fun","research"];
+document.getElementById('chips').innerHTML=SUGG.map(s=>`<button class="chip">${s}</button>`).join("");
+Array.prototype.slice.call(document.querySelectorAll('.chip')).forEach(c=>c.addEventListener('click',()=>{Q.value=c.textContent;render();Q.focus()}));
+document.addEventListener('keydown',e=>{if(e.key==="/"&&document.activeElement!==Q){e.preventDefault();Q.focus()}});
+
+try{}catch(e){}
+const JOBS=[
+ {on:1,yr:"May 2026 — Aug 2026",role:"Software Development Intern",co:"IBM · Watsonx.Data Intelligence · San Jose",li:["Built a <b>retrieval platform ~500 engineers</b> use, indexing 822 documents behind a three-stage hybrid search pipeline at <b>10 ms</b> average latency.","Designed a <b>604-question cross-model evaluation harness</b> — 70.27% average semantic similarity, and a diagnosis of what was failing.","Shipped a deterministic alert-triage service classifying <b>112 live alerts in ~13 s</b>, down from ~90 seconds serial."]},
+ {yr:"Aug 2023 — Jun 2025",role:"Software Development Engineer 1",co:"Wells Fargo · Capital Markets Risk · Bengaluru",li:["Migrated persistence off flat files to MongoDB and SQL Server — <b>50% faster data access</b>, 70% less file I/O.","Split a monolithic trading framework into <b>four modular services</b>: 40% less complexity, 60% faster deployment.","Built a SignalR stream pushing live trade data into trader grids, <b>70% faster delivery</b>.","Cut manual QA <b>80%</b> with SQL-generated validators and a Parquet-to-CSV harness."]},
+ {yr:"Jan 2023 — Aug 2023",role:"Software Engineer Intern",co:"Wells Fargo · Capital Markets · Bengaluru",li:["Designed a Java JSON comparator powering a Spring Boot regression platform — <b>75% less testing time</b>.","Converted to a full-time offer on the same division."]},
+ {yr:"Jun 2022 — Jul 2022",role:"Data Science Intern",co:"Mu Sigma · Bengaluru",li:["Built a Python scraping pipeline replacing manual e-commerce price collection — <b>90% less manual effort</b>."]}
+];
+document.getElementById('tl').innerHTML=JOBS.map(j=>`<div class="job${j.on?' on':''}"><div class="yr">${j.yr}</div><h3>${j.role}</h3><div class="co">${j.co}</div><ul>${j.li.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
+
+const PROJ=[
+ {t:"Stock-Price Anomaly Detection",d:"Airflow pulls daily market data, ARIMA-GARCH forecasts volatility, and CrewAI agents turn deviations into written analysis. Numbers come from the statistical models, never the LLM — so results reproduce run to run.",s:["Python","CrewAI","ARIMA-GARCH","Airflow"],u:"https://github.com/manavmunjal/Stock-Price-Anomaly-Detection-with-AI-Agents"},
+ {t:"Hangry",d:"Backend for an iOS restaurant-discovery app built through Columbia's student venture program — location queries against Yelp Fusion feeding a swipe-ranked feed.",s:["React Native","Yelp API","Node"],u:"https://github.com/Hangry-Inc/hangrytheapp"},
+ {t:"Context-Management Agent",d:"Built for the IBM watsonx Challenge. Indexes a repository's structure once so an agent doesn't spend its context window rediscovering the codebase — on a fresh clone it already knows where things live and reads only what matters.",s:["LLM agents","Context engineering","Indexing"],u:""},
+ {t:"Smart Contracts + LLM Agents",d:"Solidity contracts exposed to LLM agents through a FastMCP server, so contract state can be queried in natural language instead of hand-written web3 calls.",s:["Solidity","FastMCP","CrewAI"],u:""},
+ {t:"Breast Cancer Detection",d:"Benchmarked four model families and ranked them on precision and recall rather than accuracy — false negatives cost far more than false positives in screening.",s:["Python","TensorFlow"],u:""}
+];
+document.getElementById('projects-grid').innerHTML=PROJ.map(p=>`<article class="proj"><h3>${p.t}</h3><p>${p.d}</p><div class="stack">${p.s.map(x=>`<span>${x}</span>`).join("")}</div>${p.u?`<a href="${p.u}" target="_blank" rel="noopener">View code →</a>`:`<a href="#contact">Ask me about it →</a>`}</article>`).join("");
+</script>
+</body>
+</html>
